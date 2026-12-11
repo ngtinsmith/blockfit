@@ -1,6 +1,34 @@
-# Payload Blank Template
+# Blockfit
 
-This template comes configured with the bare minimum to get started on anything you need.
+A calendar for your workouts, like Google Calendar but for training. Log a workout on any day, pick a type, set the start and end time, and see your week and month at a glance. Built with Payload CMS, Next.js, Tailwind/shadcn, FullCalendar, and Neon Postgres.
+
+Calendar View
+![Month calendar with color-coded workouts](docs/bf-calendar.png)
+
+Dashboard
+![Dashboard with weekly and monthly totals](docs/bf-dashboard.png)
+
+Workout management
+<p>
+  <img src="docs/bg-add-edit-workout.png" alt="Add or edit a workout" width="49%" />
+  <img src="docs/bf-datetime-mgmt.png" alt="Date and time picker" width="49%" />
+</p>
+
+---
+
+## WIP
+
+- Auth hardening & improvements
+- DB Branching
+- Deployment, CI/CD via Vercel Github 
+- Landing pages
+- Demo user
+- Expanded Payload Schema to explore more Payload features (media, rich text, sub collections, etc.)
+- Responsive optimization
+
+---
+
+_The sections below are the original Payload template notes and are being replaced._
 
 ## Quick start
 
