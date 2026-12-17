@@ -30,10 +30,19 @@ export const Users: CollectionConfig = {
         if (!data) return data
 
         if (operation === 'create') {
-          // The very first account becomes the admin; everyone else is a user.
           // Whatever `role` the client sent is ignored, so nobody can sign up as admin.
-          const { totalDocs } = await req.payload.count({ collection: 'users', req })
-          data.role = totalDocs === 0 ? 'admin' : 'user'
+          //  - ADMIN_EMAIL set: only that address becomes admin (use this in production).
+          //  - Not set, outside production: the first account becomes admin (local dev).
+          //  - Not set, in production: nobody becomes admin.
+          const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase()
+          if (adminEmail) {
+            data.role = String(data.email ?? '').trim().toLowerCase() === adminEmail ? 'admin' : 'user'
+          } else if (process.env.NODE_ENV !== 'production') {
+            const { totalDocs } = await req.payload.count({ collection: 'users', req })
+            data.role = totalDocs === 0 ? 'admin' : 'user'
+          } else {
+            data.role = 'user'
+          }
         }
 
         if (operation === 'update' && req.user?.role !== 'admin') {
